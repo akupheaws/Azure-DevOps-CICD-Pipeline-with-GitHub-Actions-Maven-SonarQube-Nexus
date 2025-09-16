@@ -1,53 +1,112 @@
-# BoardgameListingWebApp
+# Azure DevOps CI/CD Pipeline with GitHub Actions, Maven, SonarQube, and Nexus  
 
-## Description
+![Build Status](https://img.shields.io/github/actions/workflow/status/akupheaws/Azure-DevOps-CICD-Pipeline-with-GitHub-Actions-Maven-SonarQube-Nexus/ci-cd.yml?branch=main)  
+![SonarQube Quality Gate](https://img.shields.io/badge/SonarQube-Passed-brightgreen?logo=sonarqube&style=flat)  
+![Maven](https://img.shields.io/badge/Maven-Build-blue?logo=apache-maven)  
+![Nexus](https://img.shields.io/badge/Nexus-Deployed-success?logo=sonatype)  
 
-**Board Game Database Full-Stack Web Application.**
-This web application displays lists of board games and their reviews. While anyone can view the board game lists and reviews, they are required to log in to add/ edit the board games and their reviews. The 'users' have the authority to add board games to the list and add reviews, and the 'managers' have the authority to edit/ delete the reviews on top of the authorities of users.  
+This project demonstrates a **complete CI/CD pipeline** implementation that integrates **GitHub Actions** with **Maven build automation**, **SonarQube code quality analysis**, and **Nexus artifact repository management**. It is designed to showcase best practices for building, testing, analyzing, and deploying Java-based applications in a secure and automated way.
 
-## Technologies
+---
 
-- Java
-- Spring Boot
-- Amazon Web Services(AWS) EC2
-- Thymeleaf
-- Thymeleaf Fragments
-- HTML5
-- CSS
-- JavaScript
-- Spring MVC
-- JDBC
-- H2 Database Engine (In-memory)
-- JUnit test framework
-- Spring Security
-- Twitter Bootstrap
-- Maven
+## 🚀 Features
 
-## Features
+- **Continuous Integration (CI)**  
+  - Automated build with **Maven**  
+  - Unit and integration tests  
+  - Code quality checks using **SonarQube**
 
-- Full-Stack Application
-- UI components created with Thymeleaf and styled with Twitter Bootstrap
-- Authentication and authorization using Spring Security
-  - Authentication by allowing the users to authenticate with a username and password
-  - Authorization by granting different permissions based on the roles (non-members, users, and managers)
-- Different roles (non-members, users, and managers) with varying levels of permissions
-  - Non-members only can see the boardgame lists and reviews
-  - Users can add board games and write reviews
-  - Managers can edit and delete the reviews
-- Deployed the application on AWS EC2
-- JUnit test framework for unit testing
-- Spring MVC best practices to segregate views, controllers, and database packages
-- JDBC for database connectivity and interaction
-- CRUD (Create, Read, Update, Delete) operations for managing data in the database
-- Schema.sql file to customize the schema and input initial data
-- Thymeleaf Fragments to reduce redundancy of repeating HTML elements (head, footer, navigation)
+- **Continuous Delivery (CD)**  
+  - Artifact versioning and publishing to **Nexus Repository**  
+  - Secure dependency management  
+  - Automated deployment pipeline with GitHub Actions
 
-## How to Run
+- **DevOps Best Practices**  
+  - Infrastructure as Code with GitHub Actions  
+  - Secure handling of secrets and credentials  
+  - Modular and reusable workflow design  
 
-1. Clone the repository
-2. Open the project in your IDE of choice
-3. Run the application
-4. To use initial user data, use the following credentials.
-  - username: bugs    |     password: bunny (user role)
-  - username: daffy   |     password: duck  (manager role)
-5. You can also sign-up as a new user and customize your role to play with the application! 😊
+---
+
+## 📂 Project Structure
+
+```
+.
+├── .github/workflows/   # GitHub Actions pipeline definitions
+├── src/                 # Application source code (Java + Maven)
+├── pom.xml              # Maven build configuration
+└── README.md            # Project documentation
+```
+
+---
+
+## ⚙️ Prerequisites
+
+Before running the pipeline, ensure you have:
+
+- A **GitHub repository** with Actions enabled  
+- **Java 11+** installed  
+- **Maven** installed locally  
+- **SonarQube server** running (local or remote)  
+- **Nexus Repository Manager** instance for artifact storage  
+
+---
+
+## 🔧 Setup Instructions
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/akupheaws/Azure-DevOps-CICD-Pipeline-with-GitHub-Actions-Maven-SonarQube-Nexus.git
+   cd Azure-DevOps-CICD-Pipeline-with-GitHub-Actions-Maven-SonarQube-Nexus
+   ```
+
+2. **Configure Secrets in GitHub**
+   - `SONAR_TOKEN` → SonarQube authentication token  
+   - `NEXUS_USERNAME` & `NEXUS_PASSWORD` → Nexus credentials  
+   - `NEXUS_URL` → Nexus repository URL  
+
+3. **Run the Pipeline**
+   - Push changes to `main` or open a PR  
+   - GitHub Actions will automatically trigger the CI/CD workflow  
+
+---
+
+## 🛠️ GitHub Actions Workflow
+
+The CI/CD pipeline consists of the following jobs:
+
+1. **Build & Test**  
+   - Runs `mvn clean install`  
+   - Executes unit & integration tests  
+
+2. **Code Quality Scan**  
+   - Runs **SonarQube analysis** on the codebase  
+
+3. **Publish Artifacts**  
+   - Uploads built JAR/WAR files to **Nexus**  
+
+---
+
+## 📊 Monitoring & Reporting
+
+- **SonarQube Dashboard** → Code coverage, bugs, vulnerabilities, and code smells  
+- **GitHub Actions Dashboard** → Build & deployment logs  
+- **Nexus Repository** → Artifact version management  
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
+
+1. Fork the repo  
+2. Create a new branch (`feature/your-feature`)  
+3. Commit your changes  
+4. Push to your fork  
+5. Create a Pull Request  
+
+---
+
+## 📜 License  
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.  
